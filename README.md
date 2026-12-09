@@ -40,6 +40,17 @@ For example, to export JSON for every row in the `fixtures/facetable` table:
     datasette export fixtures.db \
       --sql "select '/fixtures/facetable/' || pk || '.json' from facetable"
 
+When exporting from multiple databases, pass `--crossdb` and qualify the table
+in your SQL query with its database name. For example, suppose the `book_id`
+column in `reading.db`'s `picks` table contains integer primary keys from the
+`titles` table in `books.db`:
+
+    datasette export books.db reading.db --crossdb \
+      --sql "select '/books/titles/' || book_id || '.json' from reading.picks"
+
+If the selected IDs are 1 and 3, this writes `export/books/titles/1.json` and
+`export/books/titles/3.json`.
+
 ## Development
 
 To set up this plugin locally, first checkout the code. Then create a new virtual environment:
